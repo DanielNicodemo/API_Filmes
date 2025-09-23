@@ -10,43 +10,34 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import application.filmes.Filme;
-import application.filmes.FilmeDTO;
-import application.filmes.FilmeInsertDTO;
-import application.filmes.FilmeService;
-
-
 @RestController
 @RequestMapping("/filmes")
 public class FilmeController {
     @Autowired
-    private FilmeService service;
+    FilmeService filmeService;
 
     @GetMapping
-    public Iterable<FilmeDTO>getAll(){
-        return service.getAll();
+    public Iterable<FilmeDTO> getAll() {
+        return this.filmeService.getAll();
     }
 
     @PostMapping
-    public FilmeDTO insert(@RequestBody FilmeInsertDTO novoFilme){
-        return service.insert(novoFilme);
+    public FilmeDTO insert(@RequestBody FilmeInsertDTO dadosNovos) {
+        return this.filmeService.insert(dadosNovos);
+    }
+
+    @PutMapping("/{id}")
+    public FilmeDTO update (@PathVariable long id, @RequestBody FilmeInsertDTO dados) {
+        return this.filmeService.update(id, dados);
     }
 
     @GetMapping("/{id}")
-    public FilmeDTO getOne(@PathVariable long id){
-        return service.getOne(id);
-    }
-
-
-    @PutMapping("/{id}")
-    public FilmeDTO update(@PathVariable long id, @RequestBody FilmeInsertDTO novosdados){
-        return service.update(id, novosdados);
+    public FilmeDTO getOne(@PathVariable long id) {
+        return this.filmeService.getOne(id);
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable long id){
-        service.delete(id);
+    public void delete(@PathVariable long id) {
+        this.filmeService.delete(id);
     }
-
-    
 }

@@ -1,22 +1,25 @@
-@url = https://musical-invention-jxprjp6xvg5hrj-8080.app.github.dev/generos
+@url = https://reimagined-disco-69rwxrpxgxv245q-8080.app.github.dev/generos
 
-GET {{url}}/1
-
-###
 POST {{url}}
 Content-Type: application/json
 
 {
-    "nome": "Terror"
+    "nome": "Acao"
 }
+
+###
+GET {{url}}
 
 ###
 PUT {{url}}/1
 Content-Type: application/json
 
 {
-    "nome": "Terror"
+    "nome": "Comedia"
 }
 
 ###
-DELETE {{url}}/2
+DELETE {{url}}/4
+
+###
+GET {{url}}/2
